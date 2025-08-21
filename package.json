@@ -1,0 +1,14 @@
+{
+	"name": "byte-n-gadgets-server",
+	"version": "0.1.0",
+	"private": true,
+	"scripts": {
+		"start": "node index.js"
+	},
+	"dependencies": {
+		"cors": "^2.8.5",
+		"dotenv": "^17.2.1",
+		"express": "~4.16.1",
+		"mongodb": "^6.18.0"
+	}
+}
