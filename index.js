@@ -46,6 +46,13 @@ const run = async () => {
 				.toArray();
 			res.send(result);
 		});
+		// GET /gadgets/:id: Get a single gadget
+		app.get("/gadgets/:id", async (req, res) => {
+			const id = req.params.id;
+			const query = { _id: new ObjectId(id) };
+			const result = await gadgetsColl.findOne(query);
+			res.send(result);
+		});
 		// Send a ping command to confirm connection with MongoDB
 		await db_client.db("admin").command({ ping: 1 });
 		console.log("Pinged. Successfully connected to MongoDB!");
