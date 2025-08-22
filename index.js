@@ -7,6 +7,14 @@ const cors = require("cors");
 const app = express();
 const port = 5100;
 
+// Use middlewares globally in the app
+app.use(express.json());
+app.use(
+	cors({
+		origin: ["http://localhost:3000"],
+	}),
+);
+
 // MongoDB URI
 const db_uri = `mongodb+srv://${process.env.DB_USERNAME}:${process.env.DB_PASSWORD}@professorcluster.rlegbqz.mongodb.net/?retryWrites=true&w=majority&appName=ProfessorCluster`;
 
@@ -28,6 +36,16 @@ const run = async () => {
 		const db = db_client.db("byte_n_gadgets");
 		// Initialize collections
 		const gadgetsColl = db.collection("gadgets");
+		// GET /gadgets: Get all gadgets with limit
+		app.get("/gadgets", async (req, res) => {
+			const { limit } = req.query;
+			const query = {};
+			const result = await gadgetsColl
+				.find(query)
+				.limit(limit ? parseInt(limit) : 0)
+				.toArray();
+			res.send(result);
+		});
 		// Send a ping command to confirm connection with MongoDB
 		await db_client.db("admin").command({ ping: 1 });
 		console.log("Pinged. Successfully connected to MongoDB!");
@@ -39,17 +57,11 @@ const run = async () => {
 // Call the function
 run().catch(console.dir);
 
-// Use middlewares globally in the app
-app.use(express.json());
-app.use(
-	cors({
-		origin: ["http://localhost:300"],
-	}),
-);
-
 // Home page route
 app.get("/", (req, res) => {
-	res.send("<h1>ByteNGadgets is syncing digitally</h1>");
+	res.send(
+		'<h1 style="font-family: sans-serif; text-align: center;">ByteNGadgets is digitalizing in every byte</h1>',
+	);
 });
 
 // Listen to the port
