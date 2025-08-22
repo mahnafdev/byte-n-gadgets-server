@@ -53,6 +53,12 @@ const run = async () => {
 			const result = await gadgetsColl.findOne(query);
 			res.send(result);
 		});
+		// POST /gadgets: Insert a single gadget
+		app.post("/gadgets", async (req, res) => {
+			const newGadget = req.body;
+			const result = gadgetsColl.insertOne(newGadget);
+			res.status(201).send(result);
+		});
 		// Send a ping command to confirm connection with MongoDB
 		await db_client.db("admin").command({ ping: 1 });
 		console.log("Pinged. Successfully connected to MongoDB!");
