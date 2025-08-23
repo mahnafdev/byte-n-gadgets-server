@@ -19,7 +19,7 @@ It manages gadgets data for the ByteNGadgets client-side application.
     cd byte-n-gadgets-server
     ```
 
-3. Create a `.env.local` file at the root directory and paste:
+3. Create a `.env` file at the root directory and paste:
 
     ```env
     DB_USERNAME=your_db_username
