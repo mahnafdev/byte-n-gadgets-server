@@ -11,7 +11,7 @@ const port = 5100;
 app.use(express.json());
 app.use(
 	cors({
-		origin: ["http://localhost:3000"],
+		origin: ["http://localhost:3000", "https://byte-n-gadgets.vercel.app"],
 	}),
 );
 
@@ -31,7 +31,7 @@ const db_client = new MongoClient(db_uri, {
 const run = async () => {
 	try {
 		// Connect MongoClient to Server (turn off in deployment)
-		await db_client.connect();
+		// await db_client.connect();
 		// Access the database
 		const db = db_client.db("byte_n_gadgets");
 		// Initialize collections
@@ -60,8 +60,8 @@ const run = async () => {
 			res.status(201).send(result);
 		});
 		// Send a ping command to confirm connection with MongoDB
-		await db_client.db("admin").command({ ping: 1 });
-		console.log("Pinged. Successfully connected to MongoDB!");
+		// await db_client.db("admin").command({ ping: 1 });
+		// console.log("Pinged. Successfully connected to MongoDB!");
 	} finally {
 		// Don't close the client after finishing tasks
 		// await db_client.close();
